@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — Nick Lieurance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .about-hero {
+    margin-top: 4.5rem;
+    background: var(--warm);
+    padding: 6rem 3rem 5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .about-hero-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end;
+  }
+  @media(max-width:780px){ .about-hero-inner { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+  .about-intro-label {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .about-intro-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900; line-height: 1.0; letter-spacing: -0.02em;
+  }
+  .about-intro-title em { font-style: italic; color: var(--accent); }
+
+  .about-intro-text {
+    font-size: 1.05rem; line-height: 1.8; color: #3a3832; font-weight: 300;
+  }
+  .about-intro-text p + p { margin-top: 1.2rem; }
+  .about-intro-text strong { color: var(--ink); font-weight: 500; }
+
+  /* SKILLS GRID */
+  .skills-section {
+    max-width: 1100px; margin: 0 auto; padding: 5rem 3rem;
+  }
+  .skills-section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; letter-spacing: -0.01em;
+    margin-bottom: 2.5rem;
+  }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  @media(max-width:780px){ .skills-grid { grid-template-columns: 1fr 1fr; } }
+  @media(max-width:500px){ .skills-grid { grid-template-columns: 1fr; } }
+
+  .skill-block {
+    border: 1px solid var(--border); padding: 1.6rem;
+    transition: background 0.2s;
+  }
+  .skill-block:hover { background: var(--warm); }
+  .skill-block-title {
+    font-size: 0.95rem; font-weight: 500; margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .skill-block-title::before {
+    content: ''; display: block; width: 8px; height: 8px;
+    background: var(--accent); flex-shrink: 0;
+  }
+  .skill-block-items {
+    list-style: none; display: flex; flex-direction: column; gap: 0.3rem;
+  }
+  .skill-block-items li {
+    font-size: 0.84rem; color: var(--muted); padding-left: 0.8rem;
+    position: relative;
+  }
+  .skill-block-items li::before {
+    content: '—'; position: absolute; left: 0;
+    font-family: 'DM Mono', monospace; font-size: 0.7rem; color: var(--border);
+  }
+
+  /* QUOTES */
+  .quotes-section {
+    background: var(--ink); padding: 5rem 3rem;
+  }
+  .quotes-inner {
+    max-width: 1100px; margin: 0 auto;
+  }
+  .quotes-label {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 2.5rem;
+  }
+  .quotes-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  @media(max-width:780px){ .quotes-grid { grid-template-columns: 1fr; } }
+  .quote-card {
+    border: 1px solid rgba(245,240,232,0.1); padding: 1.8rem;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .quote-mark {
+    font-family: 'Playfair Display', serif; font-size: 3rem;
+    color: var(--accent); line-height: 1;
+  }
+  .quote-text {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1rem; line-height: 1.65; color: var(--cream); flex: 1;
+  }
+  .quote-attr {
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(245,240,232,0.35);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Nick Lieurance</a>
+  <ul class="nav-links">
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#ai">AI Writing</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="about-hero">
+  <div class="about-hero-inner">
+    <div>
+      <p class="about-intro-label">About Nick</p>
+      <h1 class="about-intro-title">Making<br><em>complexity</em><br>feel simple.</h1>
+    </div>
+    <div class="about-intro-text">
+      <p>I'm a UX writer and content designer with a knack for making technology feel like it was made for you. I've spent my career writing for software products — from hardware documentation at In-Situ to AI-powered features at SurveyMonkey.</p>
+      <p>I think about content strategically: how it flows, how it scales, how it helps people actually do the thing they came to do. I care about systems as much as sentences.</p>
+      <p>Recently, I've focused on <strong>writing for AI</strong> — designing the language around generative AI features with the precision they demand. When the words around AI are wrong, the whole experience breaks. When they're right, users feel capable and in control.</p>
+    </div>
+  </div>
+</div>
+
+<div class="skills-section">
+  <h2 class="skills-section-title reveal">Things I'm really good at</h2>
+  <div class="skills-grid">
+    <div class="skill-block reveal">
+      <div class="skill-block-title">Shipping on time</div>
+      <ul class="skill-block-items">
+        <li>Product work</li>
+        <li>Company initiatives</li>
+        <li>Delivering under pressure</li>
+      </ul>
+    </div>
+    <div class="skill-block reveal" style="transition-delay:0.08s">
+      <div class="skill-block-title">Onboarding people</div>
+      <ul class="skill-block-items">
+        <li>Handing off work clearly</li>
+        <li>Helping new team members ramp</li>
+        <li>Designing signup flows</li>
+      </ul>
+    </div>
+    <div class="skill-block reveal" style="transition-delay:0.16s">
+      <div class="skill-block-title">Upleveling my team</div>
+      <ul class="skill-block-items">
+        <li>Building team resources</li>
+        <li>Leading workshops</li>
+        <li>Sharing frameworks and systems</li>
+      </ul>
+    </div>
+    <div class="skill-block reveal" style="transition-delay:0.08s">
+      <div class="skill-block-title">Building culture</div>
+      <ul class="skill-block-items">
+        <li>Participating in demos</li>
+        <li>Getting people engaged</li>
+        <li>Sharing wins publicly</li>
+      </ul>
+    </div>
+    <div class="skill-block reveal" style="transition-delay:0.16s">
+      <div class="skill-block-title">Recognizing others</div>
+      <ul class="skill-block-items">
+        <li>Giving peer feedback</li>
+        <li>Recognizing contributions</li>
+        <li>Making people feel seen</li>
+      </ul>
+    </div>
+    <div class="skill-block reveal" style="transition-delay:0.24s">
+      <div class="skill-block-title">Trying new things</div>
+      <ul class="skill-block-items">
+        <li>Piloting new research methods</li>
+        <li>Building new skills</li>
+        <li>Leaning into ambiguity</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="quotes-section">
+  <div class="quotes-inner">
+    <p class="quotes-label">What colleagues say</p>
+    <div class="quotes-grid">
+      <div class="quote-card reveal">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">I've enjoyed working with you more than anyone at the company.</p>
+        <div class="quote-attr">Product Designer</div>
+      </div>
+      <div class="quote-card reveal" style="transition-delay:0.1s">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">Thanks for being a culture maker on this team.</p>
+        <div class="quote-attr">Manager</div>
+      </div>
+      <div class="quote-card reveal" style="transition-delay:0.2s">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">That's what I like about you, Nick. You're always making me grow.</p>
+        <div class="quote-attr">Software Engineer</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Nick Lieurance</span>
+  <span>UX Writer & AI Content Designer</span>
+  <a href="index.html">nickwritescopy.com</a>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(e => e.forEach(el => { if(el.isIntersecting){ el.target.classList.add('visible'); obs.unobserve(el.target); } }), {threshold:0.1});
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

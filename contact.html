@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Nick Lieurance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .contact-page {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 5rem;
+    position: relative; overflow: hidden;
+  }
+  .contact-page::before {
+    content: '';
+    position: absolute; top: 0; right: 0; width: 50%; height: 100%;
+    background: var(--warm);
+    z-index: 0;
+  }
+  @media(max-width:780px){ .contact-page::before { display: none; } }
+
+  .contact-inner {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    position: relative; z-index: 1;
+  }
+  @media(max-width:780px){ .contact-inner { grid-template-columns: 1fr; gap: 3rem; } }
+
+  .contact-left {}
+  .contact-label {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1rem;
+  }
+  .contact-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900; line-height: 1.0; letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+  }
+  .contact-title em { font-style: italic; color: var(--accent); }
+  .contact-desc {
+    font-size: 1rem; line-height: 1.8; color: #3a3832; font-weight: 300;
+    max-width: 40ch;
+  }
+
+  .contact-right {
+    display: flex; flex-direction: column; gap: 2.5rem; justify-content: center;
+  }
+
+  .contact-method {}
+  .contact-method-label {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 0.5rem;
+  }
+  .contact-method-value {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 1.4rem; color: var(--ink); text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.15rem;
+    transition: color 0.2s, border-color 0.2s;
+    display: inline-block;
+  }
+  .contact-method-value:hover { color: var(--accent); border-color: var(--accent); }
+  .contact-method-note {
+    font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .divider-short {
+    border: none; border-top: 1px solid var(--border); width: 3rem;
+  }
+
+  .phone-value {
+    font-family: 'DM Mono', monospace;
+    font-style: normal; font-size: 1.1rem; letter-spacing: 0.05em;
+  }
+
+  .availability-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: 'DM Mono', monospace; font-size: 0.68rem;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted); margin-top: 3rem;
+  }
+  .availability-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #4bc87a;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Nick Lieurance</a>
+  <ul class="nav-links">
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#ai">AI Writing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="contact-page">
+  <div class="contact-inner">
+    <div class="contact-left">
+      <p class="contact-label">Get in touch</p>
+      <h1 class="contact-title">Let's make<br>something<br><em>clear.</em></h1>
+      <p class="contact-desc">Whether you're launching an AI feature, building a help center, redesigning onboarding, or just need your UX copy to stop confusing people — I'd love to hear about it.</p>
+      <div class="availability-badge">
+        <div class="availability-dot"></div>
+        Available for new projects
+      </div>
+    </div>
+
+    <div class="contact-right">
+      <div class="contact-method">
+        <div class="contact-method-label">Primary Email</div>
+        <a href="mailto:writingandwoodworking@gmail.com" class="contact-method-value">writingandwoodworking@gmail.com</a>
+      </div>
+
+      <hr class="divider-short">
+
+      <div class="contact-method">
+        <div class="contact-method-label">Secure Email</div>
+        <a href="mailto:nicklieurance@proton.me" class="contact-method-value">nicklieurance@proton.me</a>
+        <div class="contact-method-note">via Proton Mail</div>
+      </div>
+
+      <hr class="divider-short">
+
+      <div class="contact-method">
+        <div class="contact-method-label">Phone</div>
+        <a href="tel:9705814446" class="contact-method-value phone-value">970-581-4446</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Nick Lieurance</span>
+  <span>UX Writer & AI Content Designer</span>
+  <a href="index.html">nickwritescopy.com</a>
+</footer>
+
+</body>
+</html>

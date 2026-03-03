@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX Writing Guidelines — Nick Lieurance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .hero-banner {
+    margin-top: 4.5rem;
+    background: #1a1a1a;
+    height: 300px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 70% at 40% 50%, rgba(200,75,47,0.18) 0%, transparent 70%);
+  }
+  .hero-banner::after {
+    content: '"';
+    position: absolute; right: 4rem; top: 50%; transform: translateY(-55%);
+    font-family: 'Playfair Display', serif; font-size: 18rem; font-weight: 900;
+    color: rgba(255,255,255,0.03); line-height: 1; pointer-events: none;
+  }
+  .hero-banner-inner { position: relative; z-index: 1; text-align: center; }
+  .hero-banner-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .hero-banner-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900;
+    color: var(--cream); line-height: 1.1; letter-spacing: -0.02em;
+  }
+
+  .principle-cards {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0;
+  }
+  @media(max-width:600px){ .principle-cards { grid-template-columns: 1fr; } }
+  .principle-card {
+    border: 1px solid var(--border);
+    padding: 1.4rem; background: var(--warm);
+    position: relative; overflow: hidden;
+  }
+  .principle-card::before {
+    content: attr(data-num);
+    position: absolute; right: 1rem; top: 0.5rem;
+    font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900;
+    color: rgba(13,13,15,0.05); line-height: 1;
+  }
+  .principle-card-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 0.35rem; }
+  .principle-card-body { font-size: 0.84rem; color: var(--muted); line-height: 1.55; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Nick Lieurance</a>
+  <ul class="nav-links">
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#ai">AI Writing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero-banner">
+  <div class="hero-banner-inner">
+    <p class="hero-banner-tag">Case Study · In-Situ · Content System</p>
+    <h1 class="hero-banner-title">In-Situ's UX Writing Guidelines</h1>
+  </div>
+</div>
+
+<div class="content-wrap">
+  <a href="index.html" class="back-link">Back to work</a>
+
+  <div class="case-grid">
+    <aside class="case-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-label">Company</div>
+        <div class="sidebar-value">In-Situ + three subsidiaries</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">My Role</div>
+        <div class="sidebar-value">Technical Communication Specialist</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Responsibilities</div>
+        <div class="sidebar-value">Guidelines creation · Voice chart · Stakeholder buy-in · Evangelism · Ongoing maintenance</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Scope</div>
+        <div class="sidebar-value">Documentation + software copy across entire org</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Status</div>
+        <div class="sidebar-value">Still in active use at In-Situ</div>
+      </div>
+    </aside>
+
+    <div class="case-body">
+
+      <h2>Overview</h2>
+      <p>In-Situ was a growing company with three subsidiaries. With multiple writers contributing to documentation and software copy across different brands, consistency was becoming a problem. I created a set of UX writing guidelines — and then made sure they actually got used. They're a key reason customers have called In-Situ's documentation the best they've ever seen.</p>
+
+      <hr class="divider">
+
+      <h2>Process</h2>
+
+      <div class="process-steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h4>Anchoring guidelines to existing UX principles</h4>
+            <p>The guidelines needed to feel like a natural extension of how In-Situ already thought about its products — not an external imposition. I decided to map writing guidelines about vocabulary, grammar, and style directly to In-Situ's five UX principles, using a voice chart. That connection gave the guidelines immediate credibility and made them easier for non-writers to internalize. The result was a short, focused set of guidelines that earned instant buy-in from cross-functional stakeholders.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h4>Introducing the guidelines to the organization</h4>
+            <p>Knowing that guidelines only matter if people know they exist, I used one of In-Situ's sprint demo sessions to introduce the new system. The audience included designers, engineers, managers, and writers from across the company. The response was enthusiastic — people were genuinely excited to have a shared foundation for how the company communicated.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h4>Putting the guidelines into practice — visibly</h4>
+            <p>As In-Situ launched new hardware and software products, I made sure every manual and interface copy I produced incorporated the guidelines. Then I talked about what I'd done at nearly every sprint demo — making the guidelines visible and concrete, not abstract. Over time, the whole company internalized the system. In-Situ continues to use and maintain those guidelines today.</p>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <h2>Why It Lasted</h2>
+      <p>A lot of style guides get written and forgotten. This one didn't, for a few reasons: it was short enough to actually read, it was tied to principles people already believed in, and it was introduced through a channel — sprint demos — that the whole company already paid attention to. Evangelism wasn't an afterthought. It was part of the strategy from the start.</p>
+
+      <div class="pull-quote">
+        <p>Customers have called In-Situ's documentation the best they've seen. The writing guidelines are a key part of why.</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Nick Lieurance</span>
+  <span>UX Writer & AI Content Designer</span>
+  <a href="index.html">nickwritescopy.com</a>
+</footer>
+
+</body>
+</html>

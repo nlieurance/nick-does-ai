@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In-Situ's Online FAQs — Nick Lieurance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .hero-banner {
+    margin-top: 4.5rem;
+    background: #1c1c2e;
+    height: 300px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 30% 50%, rgba(47,111,200,0.2) 0%, transparent 70%);
+  }
+  .hero-banner-inner { position: relative; z-index: 1; text-align: center; }
+  .hero-banner-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: #6a9fbf;
+    margin-bottom: 1rem;
+  }
+  .hero-banner-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900;
+    color: var(--cream); line-height: 1.1; letter-spacing: -0.02em;
+  }
+
+  .results-bar {
+    background: #1c1c2e; border-top: 1px solid rgba(106,159,191,0.2);
+    padding: 2rem 3rem;
+  }
+  .results-bar-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; gap: 4rem; align-items: center; flex-wrap: wrap;
+  }
+  .results-bar-label {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,240,232,0.4);
+  }
+  .results-bar-stats { display: flex; gap: 4rem; flex-wrap: wrap; }
+  .results-stat-num {
+    font-family: 'Playfair Display', serif; font-size: 2rem;
+    font-weight: 900; color: #6a9fbf; line-height: 1;
+  }
+  .results-stat-label { font-size: 0.8rem; color: rgba(245,240,232,0.55); margin-top: 0.2rem; }
+
+  .decision-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0;
+  }
+  @media(max-width:600px){ .decision-grid { grid-template-columns: 1fr; } }
+  .decision-card {
+    border: 1px solid var(--border); padding: 1.4rem;
+  }
+  .decision-card.chosen { background: var(--ink); color: var(--cream); border-color: transparent; }
+  .decision-card.chosen .decision-label { color: #6a9fbf; }
+  .decision-card.chosen .decision-name { color: var(--cream); }
+  .decision-card.chosen .decision-note { color: rgba(245,240,232,0.5); }
+  .decision-label {
+    font-family: 'DM Mono', monospace; font-size: 0.62rem;
+    letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+  .decision-name { font-size: 1rem; font-weight: 500; margin-bottom: 0.4rem; }
+  .decision-note { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Nick Lieurance</a>
+  <ul class="nav-links">
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#ai">AI Writing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero-banner">
+  <div class="hero-banner-inner">
+    <p class="hero-banner-tag">Case Study · In-Situ · Self-Service Help</p>
+    <h1 class="hero-banner-title">In-Situ's Online FAQs</h1>
+  </div>
+</div>
+
+<div class="results-bar">
+  <div class="results-bar-inner">
+    <div class="results-bar-label">Impact</div>
+    <div class="results-bar-stats">
+      <div class="results-stat">
+        <div class="results-stat-num">100s</div>
+        <div class="results-stat-label">Of users served every week</div>
+      </div>
+      <div class="results-stat">
+        <div class="results-stat-num">↓</div>
+        <div class="results-stat-label">Reduced load on tech support</div>
+      </div>
+      <div class="results-stat">
+        <div class="results-stat-num">✓</div>
+        <div class="results-stat-label">Used by support reps during calls</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content-wrap">
+  <a href="index.html" class="back-link">Back to work</a>
+
+  <div class="case-grid">
+    <aside class="case-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-label">Company</div>
+        <div class="sidebar-value">In-Situ</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">My Role</div>
+        <div class="sidebar-value">Technical Communication Specialist</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Responsibilities</div>
+        <div class="sidebar-value">User research · Stakeholder surveys · Tool evaluation · Prototype · Launch · Ongoing maintenance</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Platform</div>
+        <div class="sidebar-value">WordPress (custom build)</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Audience</div>
+        <div class="sidebar-value">Water monitoring scientists, mining compliance teams, farmers, ranchers</div>
+      </div>
+    </aside>
+
+    <div class="case-body">
+
+      <h2>Overview</h2>
+      <p>In-Situ makes water monitoring instruments and software — products that are powerful, but also quite complex. One of my first major projects was determining how to best deliver help content to a highly varied user base, from high-school graduates with no formal training to PhD scientists. After extensive research, I determined that a searchable, self-service FAQ site was the right solution.</p>
+
+      <h2>The Challenge</h2>
+      <p>The people who use In-Situ's instruments include lake and stream monitors, groundwater samplers at mining operations, farmers managing crop irrigation, and ranchers protecting water safety for communities. Their technical literacy ranges enormously. How could we provide the right guidance, at the right moment, in a way that scaled — without overwhelming the support team?</p>
+
+      <h2>Business Goals</h2>
+      <p>The right help content, delivered at the right moment in the user journey, would reduce calls to tech support. It would also boost trust in the brand and turn satisfied users into promoters.</p>
+
+      <hr class="divider">
+
+      <h2>Process</h2>
+
+      <h3>Gathering Requirements</h3>
+      <p>I started by surveying internal stakeholders — tech support reps, product managers, and others who worked closely with customers. I was looking for must-have, nice-to-have, and unnecessary features. Through the survey, stakeholder interviews, and conversations with users, a clear picture emerged: users needed self-service options. They wanted to find answers themselves, without waiting on hold or submitting a ticket.</p>
+      <p>I also identified two key requirements for myself: I wanted to be able to gather feedback from users on individual articles, and I wanted to track content engagement so we could see what was working.</p>
+
+      <h3>Evaluating Options</h3>
+      <p>I evaluated three main approaches before making a decision:</p>
+
+      <div class="decision-grid">
+        <div class="decision-card">
+          <div class="decision-label">Option A</div>
+          <div class="decision-name">MindTouch</div>
+          <div class="decision-note">Turned PDF manuals into searchable content. Onboarding was tedious, authoring was clunky, and the price was steep.</div>
+        </div>
+        <div class="decision-card">
+          <div class="decision-label">Option B</div>
+          <div class="decision-name">ZenDesk</div>
+          <div class="decision-note">A solid support platform but larger and more complex than what we needed. Overkill for the scope of the project.</div>
+        </div>
+        <div class="decision-card chosen">
+          <div class="decision-label">✓ Chosen</div>
+          <div class="decision-name">WordPress</div>
+          <div class="decision-note">Maximum authoring control. Built-in analytics. User feedback plugins. The world's most popular CMS — reliable, flexible, and maintainable by me alone.</div>
+        </div>
+      </div>
+
+      <h3>Building a Prototype</h3>
+      <p>Before committing to a full launch, I built a fully functioning prototype on Google Cloud Console. Stakeholders could visit the site, search for content, click around, and experience it as if it were the real thing — which meant feedback was grounded in actual use, not imagination.</p>
+
+      <h3>Launching</h3>
+      <p>In-Situ's marketing team had been redesigning the corporate site, so I worked alongside them to match our new branding. I collaborated with In-Situ's web developer on everything needed to go live, and we integrated the FAQs into the corporate site via the Support menu. I also produced a video announcement for our YouTube channel to drive awareness.</p>
+
+      <hr class="divider">
+
+      <h2>Results</h2>
+      <p>In-Situ's FAQs now serve hundreds of users every week. The support team's call volume decreased, and — in a nice turn — support reps began using the FAQs themselves as reference resources during calls with customers. In-Situ can track engagement and content ratings, giving the company real data to guide ongoing improvements.</p>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Nick Lieurance</span>
+  <span>UX Writer & AI Content Designer</span>
+  <a href="index.html">nickwritescopy.com</a>
+</footer>
+
+</body>
+</html>

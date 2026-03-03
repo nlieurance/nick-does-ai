@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build with AI — Nick Lieurance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+  .hero-banner {
+    margin-top: 4.5rem;
+    background: var(--ink);
+    height: 340px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-banner::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,240,232,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,240,232,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: gridScroll 20s linear infinite;
+  }
+  @keyframes gridScroll { 0% { background-position: 0 0; } 100% { background-position: 48px 48px; } }
+  .hero-banner-inner {
+    position: relative; z-index: 1; text-align: center;
+  }
+  .hero-banner-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .hero-banner-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900;
+    color: var(--cream); line-height: 1.1; letter-spacing: -0.02em;
+  }
+  .hero-banner-title em { font-style: italic; color: rgba(245,240,232,0.5); }
+
+  /* Results bar */
+  .results-bar {
+    background: var(--accent);
+    padding: 2.5rem 3rem;
+  }
+  .results-bar-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; gap: 4rem; align-items: center; flex-wrap: wrap;
+  }
+  .results-bar-label {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(245,240,232,0.7);
+  }
+  .results-bar-stats { display: flex; gap: 4rem; flex-wrap: wrap; }
+  .results-stat {}
+  .results-stat-num {
+    font-family: 'Playfair Display', serif; font-size: 2.4rem;
+    font-weight: 900; color: var(--cream); line-height: 1;
+  }
+  .results-stat-label {
+    font-size: 0.8rem; color: rgba(245,240,232,0.75); margin-top: 0.2rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Nick Lieurance</a>
+  <ul class="nav-links">
+    <li><a href="index.html#work">Work</a></li>
+    <li><a href="index.html#ai">AI Writing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero-banner">
+  <div class="hero-banner-inner">
+    <p class="hero-banner-tag">Case Study · SurveyMonkey · 2023</p>
+    <h1 class="hero-banner-title">Build with <em>AI</em></h1>
+  </div>
+</div>
+
+<div class="results-bar">
+  <div class="results-bar-inner">
+    <div class="results-bar-label">Impact</div>
+    <div class="results-bar-stats">
+      <div class="results-stat">
+        <div class="results-stat-num">#1</div>
+        <div class="results-stat-label">Survey creation method by activations</div>
+      </div>
+      <div class="results-stat">
+        <div class="results-stat-num">#2</div>
+        <div class="results-stat-label">Survey creation method by deploys</div>
+      </div>
+      <div class="results-stat">
+        <div class="results-stat-num">Most popular</div>
+        <div class="results-stat-label">Way new users create surveys</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="content-wrap">
+  <a href="index.html" class="back-link">Back to work</a>
+
+  <div class="case-grid">
+    <aside class="case-sidebar">
+      <div class="sidebar-block">
+        <div class="sidebar-label">Company</div>
+        <div class="sidebar-value">SurveyMonkey</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Year</div>
+        <div class="sidebar-value">2023</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">My Role</div>
+        <div class="sidebar-value">Sole Content Designer</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Responsibilities</div>
+        <div class="sidebar-value">Content strategy · Feature naming · Microcopy · Usability testing</div>
+      </div>
+      <div class="sidebar-block">
+        <div class="sidebar-label">Powered by</div>
+        <div class="sidebar-value">OpenAI</div>
+      </div>
+    </aside>
+
+    <div class="case-body">
+
+      <h2>Overview</h2>
+      <p>Build with AI is a new way to create surveys, powered by OpenAI. The user types short instructions, then AI generates a survey accordingly. It's fast, accurate, and produces high-quality surveys — even for people who've never used AI before.</p>
+
+      <figure style="margin: 2rem 0;">
+        <img src="bwai-homepage.png" alt="The Build with AI interface showing sample prompts for Customer Satisfaction, Education, Employee Experience, Event Feedback, and Market Research" style="width:100%; display:block; border: 1px solid var(--border);">
+        <figcaption style="font-family:'DM Mono',monospace; font-size:0.7rem; letter-spacing:0.08em; color:var(--muted); margin-top:0.75rem;">The Build with AI homepage — sample prompts let users of any skill level get started immediately.</figcaption>
+      </figure>
+
+      <h2>The Challenge</h2>
+      <p>Writing a good survey is hard. You have to know what questions to ask, how to phrase them, and in what order. Even experienced survey authors spend significant time on this. The challenge wasn't building the AI — it was writing the experience around it so that anyone, regardless of their AI fluency, could get great results.</p>
+
+      <h2>The Audience</h2>
+      <p>Build with AI is for all survey authors — novices and experts alike. Even users on free plans can access the feature, though they need to upgrade to include premium question types. That meant the content had to work for a wide range of users, from someone creating their first survey to a seasoned researcher.</p>
+
+      <h2>Business Goals</h2>
+      <p>The team wanted to see high numbers of customers deploying surveys — sending them to real respondents — since users who deploy tend to stick around. We also hoped to increase conversions from free to paid accounts by demonstrating the value of premium question types.</p>
+
+      <hr class="divider">
+
+      <h2>Process</h2>
+
+      <h3>1 — Identifying Content Needs</h3>
+      <p>I started with foundational research: conversation mining, competitive analysis, and hands-on prompt engineering exploration. My key finding: nearly every GPT-powered product offered sample prompts to help users get started. I knew prompt writing would be our central content challenge — most users wouldn't know what to type without guidance.</p>
+
+      <h3>2 — Naming the Feature</h3>
+      <p>I organized a naming workshop with cross-functional stakeholders. We aligned on criteria, brainstormed candidates, and narrowed to three finalists. Then I surveyed 200 people — with names appearing in randomized order to prevent bias — and announced the winner: <strong>Build with AI</strong>. Clear, honest, and immediately understood.</p>
+
+      <h3>3 — Writing the Copy</h3>
+      <p>My research confirmed that many users wouldn't be able to write effective prompts on their own. So I developed a system of sample prompts that worked at multiple skill levels:</p>
+      <ul>
+        <li><strong>Novice users</strong> could use the prompts as-is without making any changes.</li>
+        <li><strong>Intermediate users</strong> could edit the prompts to better fit their needs.</li>
+        <li><strong>Savvy users</strong> could model their own prompts after our examples.</li>
+      </ul>
+      <p>I worked with one of SurveyMonkey's survey methodology experts to develop and test the right prompt structure — making sure the outputs were high quality, not just easy to trigger.</p>
+
+      <h3>4 — Testing the Content</h3>
+      <p>I tested a prototype with five real users to validate key questions: Would people know what a prompt is? Was the purpose of sample prompts clear? Did the term "sample prompt" make sense to non-technical users? Participants attempted tasks like using a sample prompt and defining "prompt" in their own words. All participants completed all tasks successfully.</p>
+
+      <hr class="divider">
+
+      <h2>Results</h2>
+      <p>Build with AI is now the most popular way new users create surveys at SurveyMonkey. Out of five ways to create a survey, it ranks first in activations and second in deploys.</p>
+
+      <div class="pull-quote">
+        <p>"SurveyMonkey's Build with AI feature made creating surveys a breeze, even for someone with zero AI experience like myself. In just three attempts, I had a survey ready for board approval."</p>
+        <cite>— SurveyMonkey customer</cite>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 Nick Lieurance</span>
+  <span>UX Writer & AI Content Designer</span>
+  <a href="index.html">nickwritescopy.com</a>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(e => e.forEach(el => { if(el.isIntersecting){ el.target.classList.add('visible'); obs.unobserve(el.target); } }), {threshold:0.1});
+  reveals.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

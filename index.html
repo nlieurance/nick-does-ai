@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nick Lieurance — UX Writer & AI Content Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #0d0d0f;
+    --cream: #f5f0e8;
+    --warm: #ede8dc;
+    --accent: #c84b2f;
+    --accent2: #2f6fc8;
+    --muted: #7a7570;
+    --border: rgba(13,13,15,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ——— NAV ——— */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 3rem;
+    background: rgba(245,240,232,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; letter-spacing: 0.05em; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* ——— HERO ——— */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 4rem 5rem 3rem;
+    position: relative;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.8rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 6vw, 6rem);
+    font-weight: 900; line-height: 0.95;
+    letter-spacing: -0.02em;
+    opacity: 0; animation: fadeUp 0.8s 0.35s forwards;
+  }
+
+  .hero-name em {
+    font-style: italic; color: var(--accent);
+  }
+
+  .hero-desc {
+    margin-top: 2rem;
+    font-size: 1.1rem; line-height: 1.65; font-weight: 300;
+    color: #3a3832; max-width: 38ch;
+    opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+  }
+
+  .hero-desc strong { font-weight: 500; color: var(--ink); }
+
+  .hero-cta {
+    margin-top: 3rem; display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 0.65s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--ink); color: var(--cream);
+    padding: 0.85rem 1.8rem; font-size: 0.88rem; font-weight: 500;
+    letter-spacing: 0.03em; text-decoration: none; border: 2px solid var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: transparent; color: var(--ink);
+    padding: 0.85rem 1.8rem; font-size: 0.88rem; font-weight: 500;
+    letter-spacing: 0.03em; text-decoration: none; border: 2px solid var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--cream); }
+
+  .hero-right {
+    position: relative; background: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-visual {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Animated grid / AI pattern */
+  .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(245,240,232,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,240,232,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    animation: gridScroll 20s linear infinite;
+  }
+  @keyframes gridScroll {
+    0% { background-position: 0 0; }
+    100% { background-position: 48px 48px; }
+  }
+
+  .hero-terminal {
+    position: relative; z-index: 2;
+    background: rgba(245,240,232,0.05);
+    border: 1px solid rgba(245,240,232,0.15);
+    border-radius: 4px;
+    width: min(420px, 90%);
+    padding: 0;
+    backdrop-filter: blur(4px);
+    opacity: 0; animation: fadeIn 1s 0.8s forwards;
+  }
+
+  .terminal-bar {
+    background: rgba(245,240,232,0.08);
+    padding: 0.7rem 1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    border-bottom: 1px solid rgba(245,240,232,0.1);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #c84b2f; }
+  .dot-y { background: #c8a02f; }
+  .dot-g { background: #4bc87a; }
+  .terminal-title { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: rgba(245,240,232,0.4); margin-left: auto; }
+
+  .terminal-body { padding: 1.4rem; }
+  .t-line { font-family: 'DM Mono', monospace; font-size: 0.78rem; line-height: 2; color: rgba(245,240,232,0.55); }
+  .t-line .prompt { color: var(--accent); }
+  .t-line .cmd { color: rgba(245,240,232,0.9); }
+  .t-line .out { color: #4bc87a; }
+  .t-line .comment { color: rgba(245,240,232,0.3); }
+  .cursor { display: inline-block; width: 8px; height: 1em; background: var(--cream); opacity: 0.7; animation: blink 1s step-end infinite; vertical-align: text-bottom; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-badges {
+    position: absolute; bottom: 2.5rem; left: 3rem;
+    display: flex; gap: 0.75rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .badge {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 0.35rem 0.75rem;
+    border: 1px solid var(--border); background: var(--warm);
+    color: var(--muted);
+  }
+
+  /* ——— MARQUEE ——— */
+  .marquee-wrap {
+    background: var(--ink); padding: 0.9rem 0; overflow: hidden;
+    border-top: 1px solid rgba(245,240,232,0.1);
+  }
+  .marquee-track {
+    display: flex; gap: 3rem; white-space: nowrap;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: rgba(245,240,232,0.4); flex-shrink: 0;
+  }
+  .marquee-item span { color: var(--accent); margin-right: 3rem; }
+  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* ——— SECTIONS ——— */
+  section { padding: 6rem 3rem; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700; line-height: 1.1; letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+
+  /* ——— AI SECTION ——— */
+  .ai-section {
+    background: var(--ink); color: var(--cream);
+    padding: 7rem 3rem;
+    position: relative; overflow: hidden;
+  }
+
+  .ai-section::before {
+    content: 'AI';
+    position: absolute; right: -2rem; top: 50%; transform: translateY(-50%);
+    font-family: 'Playfair Display', serif; font-size: 28rem; font-weight: 900;
+    color: rgba(255,255,255,0.025); line-height: 1; pointer-events: none;
+    letter-spacing: -0.05em;
+  }
+
+  .ai-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  }
+
+  .ai-section .section-label { color: #c84b2f; }
+  .ai-section .section-title { color: var(--cream); max-width: 22ch; }
+
+  .ai-desc { color: rgba(245,240,232,0.65); font-size: 1.05rem; line-height: 1.75; margin-top: 1.5rem; font-weight: 300; }
+  .ai-desc strong { color: var(--cream); font-weight: 500; }
+
+  .ai-cards { display: flex; flex-direction: column; gap: 1.2rem; }
+
+  .ai-card {
+    border: 1px solid rgba(245,240,232,0.1);
+    padding: 1.6rem 1.8rem;
+    position: relative;
+    transition: border-color 0.25s, background 0.25s;
+    cursor: default;
+  }
+  .ai-card:hover {
+    border-color: rgba(200,75,47,0.5);
+    background: rgba(200,75,47,0.04);
+  }
+  .ai-card-num {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em;
+    color: var(--accent); margin-bottom: 0.6rem;
+  }
+  .ai-card-title { font-size: 1rem; font-weight: 500; color: var(--cream); margin-bottom: 0.4rem; }
+  .ai-card-body { font-size: 0.88rem; color: rgba(245,240,232,0.5); line-height: 1.6; }
+
+  /* ——— WORK GRID ——— */
+  .work-section { background: var(--cream); max-width: 100%; }
+  .work-header { max-width: 1200px; margin: 0 auto 3.5rem; }
+  .cases-grid {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+  }
+  @media (max-width: 900px) { .cases-grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .cases-grid { grid-template-columns: 1fr; } }
+
+  .case-card {
+    border: 1px solid var(--border); background: var(--warm);
+    padding: 2rem;
+    display: flex; flex-direction: column; gap: 1.2rem;
+    position: relative; overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    text-decoration: none; color: inherit;
+  }
+  .case-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: var(--accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .case-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .case-card:hover::after { transform: scaleX(1); }
+
+  .case-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .case-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; line-height: 1.25; }
+  .case-body { font-size: 0.88rem; color: var(--muted); line-height: 1.65; flex: 1; }
+  .case-link {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--ink); display: flex; align-items: center; gap: 0.4rem;
+  }
+  .case-link::after { content: '→'; transition: transform 0.2s; }
+  .case-card:hover .case-link::after { transform: translateX(4px); }
+
+  .case-featured {
+    grid-column: span 2;
+    background: var(--ink); color: var(--cream); border-color: transparent;
+    padding: 2.8rem;
+  }
+  .case-featured .case-tag { color: #c84b2f; }
+  .case-featured .case-title { font-size: 1.8rem; color: var(--cream); }
+  .case-featured .case-body { color: rgba(245,240,232,0.6); font-size: 0.9rem; }
+  .case-featured .case-link { color: var(--cream); }
+
+  /* ——— ABOUT ——— */
+  .about-section {
+    background: var(--warm);
+    padding: 7rem 3rem;
+  }
+  .about-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 6rem; align-items: start;
+  }
+  .about-left {}
+  .about-stats { display: flex; flex-direction: column; gap: 2rem; margin-top: 3rem; }
+  .stat-item {}
+  .stat-num {
+    font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900;
+    color: var(--ink); line-height: 1;
+  }
+  .stat-num sup { font-size: 1.5rem; }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; font-family: 'DM Mono', monospace; letter-spacing: 0.08em; }
+
+  .about-text { font-size: 1.05rem; line-height: 1.8; color: #3a3832; font-weight: 300; }
+  .about-text p + p { margin-top: 1.5rem; }
+  .about-text strong { color: var(--ink); font-weight: 500; }
+
+  .skills-list {
+    margin-top: 2.5rem;
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+  }
+  .skill-tag {
+    font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.08em;
+    padding: 0.4rem 0.85rem; border: 1px solid var(--border);
+    background: var(--cream); color: var(--ink);
+  }
+
+  /* ——— CONTACT ——— */
+  .contact-section {
+    background: var(--ink); color: var(--cream);
+    text-align: center; padding: 8rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .contact-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(200,75,47,0.12) 0%, transparent 70%);
+  }
+  .contact-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .contact-section .section-label { color: var(--accent); margin-bottom: 1.5rem; }
+  .contact-section .section-title { color: var(--cream); margin: 0 auto 1.5rem; max-width: 100%; font-size: clamp(2.5rem, 5vw, 4.5rem); }
+  .contact-desc { color: rgba(245,240,232,0.6); font-size: 1rem; line-height: 1.7; margin-bottom: 3rem; }
+  .contact-email {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: clamp(1.2rem, 3vw, 1.8rem); color: var(--cream);
+    text-decoration: none; border-bottom: 1px solid rgba(245,240,232,0.3);
+    padding-bottom: 0.2rem; transition: border-color 0.2s, color 0.2s;
+  }
+  .contact-email:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ——— FOOTER ——— */
+  footer {
+    background: var(--ink); color: rgba(245,240,232,0.25);
+    padding: 1.5rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(245,240,232,0.06);
+    font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em;
+  }
+
+  /* ——— ANIMATIONS ——— */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; } to { opacity: 1; }
+  }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s, transform 0.7s; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ——— RESPONSIVE ——— */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 50vh; }
+    .hero-left { padding: 3rem 1.5rem; }
+    .hero-badges { left: 1.5rem; }
+    .ai-inner, .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .ai-section::before { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .ai-section, .about-section { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Nick Lieurance</a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#ai">AI Writing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0">
+  <div class="hero-left">
+    <p class="hero-tag">UX Writer & AI Content Designer</p>
+    <h1 class="hero-name">Words that make<br><em>technology</em><br>feel human.</h1>
+    <p class="hero-desc">
+      I'm Nick — a content designer who turns complex products into clear, 
+      compelling experiences. Specializing in <strong>UX writing, AI interface copy,</strong> 
+      and content systems that scale.
+    </p>
+    <div class="hero-cta">
+      <a href="#work" class="btn-primary">See my work</a>
+      <a href="#contact" class="btn-outline">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="grid-bg"></div>
+      <div class="hero-terminal">
+        <div class="terminal-bar">
+          <div class="dot dot-r"></div>
+          <div class="dot dot-y"></div>
+          <div class="dot dot-g"></div>
+          <span class="terminal-title">ai-survey-builder.tsx</span>
+        </div>
+        <div class="terminal-body">
+          <div class="t-line"><span class="prompt">// </span><span class="comment">SurveyMonkey · Build with AI</span></div>
+          <div class="t-line">&nbsp;</div>
+          <div class="t-line"><span class="prompt">prompt</span><span class="cmd">: "Help me create a survey"</span></div>
+          <div class="t-line"><span class="out">→ Drafting questions...</span></div>
+          <div class="t-line"><span class="out">→ Applying best practices...</span></div>
+          <div class="t-line">&nbsp;</div>
+          <div class="t-line"><span class="comment">// Clear AI, clear outcomes.</span></div>
+          <div class="t-line"><span class="comment">// Users know what to expect.</span></div>
+          <div class="t-line"><span class="comment">// Trust by design.</span></div>
+          <div class="t-line">&nbsp;</div>
+          <div class="t-line"><span class="prompt">&gt; </span><span class="cmd">ready_to_launch</span> <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">UX Writing<span> ✦</span></span>
+    <span class="marquee-item">AI Interface Design<span> ✦</span></span>
+    <span class="marquee-item">Content Strategy<span> ✦</span></span>
+    <span class="marquee-item">Technical Documentation<span> ✦</span></span>
+    <span class="marquee-item">Help Center Copy<span> ✦</span></span>
+    <span class="marquee-item">Writing Systems<span> ✦</span></span>
+    <span class="marquee-item">Onboarding Flows<span> ✦</span></span>
+    <span class="marquee-item">AI Product Copy<span> ✦</span></span>
+    <span class="marquee-item">UX Writing<span> ✦</span></span>
+    <span class="marquee-item">AI Interface Design<span> ✦</span></span>
+    <span class="marquee-item">Content Strategy<span> ✦</span></span>
+    <span class="marquee-item">Technical Documentation<span> ✦</span></span>
+    <span class="marquee-item">Help Center Copy<span> ✦</span></span>
+    <span class="marquee-item">Writing Systems<span> ✦</span></span>
+    <span class="marquee-item">Onboarding Flows<span> ✦</span></span>
+    <span class="marquee-item">AI Product Copy<span> ✦</span></span>
+  </div>
+</div>
+
+<!-- AI WRITING SECTION -->
+<div class="ai-section" id="ai">
+  <div class="ai-inner">
+    <div>
+      <p class="section-label reveal">AI Content Design</p>
+      <h2 class="section-title reveal" style="transition-delay:0.1s">Writing for AI isn't like writing for anything else.</h2>
+      <p class="ai-desc reveal" style="transition-delay:0.2s">
+        AI features fail when the words around them fail. I help teams write copy that sets <strong>accurate expectations</strong>, builds <strong>earned trust</strong>, and guides users through AI-powered flows with confidence — not confusion.
+      </p>
+      <p class="ai-desc reveal" style="transition-delay:0.3s; margin-top:1rem">
+        From prompt UI to error states to transparency disclosures, I've worked directly inside AI product teams to make the language of machine intelligence feel clear and human.
+      </p>
+    </div>
+    <div class="ai-cards">
+      <div class="ai-card reveal" style="transition-delay:0.1s">
+        <div class="ai-card-num">01</div>
+        <div class="ai-card-title">Prompt & Input Design</div>
+        <div class="ai-card-body">Writing placeholder text, instructional copy, and framing that helps users get better results from AI — without needing a prompt engineering degree.</div>
+      </div>
+      <div class="ai-card reveal" style="transition-delay:0.2s">
+        <div class="ai-card-num">02</div>
+        <div class="ai-card-title">AI Output Framing</div>
+        <div class="ai-card-body">Copy that contextualizes AI-generated content — communicating what it is, what it isn't, and what the user should do next.</div>
+      </div>
+      <div class="ai-card reveal" style="transition-delay:0.3s">
+        <div class="ai-card-num">03</div>
+        <div class="ai-card-title">Trust & Transparency Copy</div>
+        <div class="ai-card-body">Disclosures, consent flows, and "how this works" explanations that feel honest — not lawyerly — and build the confidence users need to engage.</div>
+      </div>
+      <div class="ai-card reveal" style="transition-delay:0.4s">
+        <div class="ai-card-num">04</div>
+        <div class="ai-card-title">Error & Edge State Writing</div>
+        <div class="ai-card-body">When AI doesn't know, gets it wrong, or needs to hand off to a human — I write the words that keep the experience graceful.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WORK SECTION -->
+<section class="work-section" id="work" style="padding: 7rem 3rem">
+  <div class="work-header">
+    <p class="section-label reveal">Case Studies</p>
+    <h2 class="section-title reveal" style="transition-delay:0.1s">Content that moved the needle.</h2>
+  </div>
+  <div class="cases-grid">
+
+    <a href="bwai-case-study.html" class="case-card case-featured reveal">
+      <span class="case-tag">AI · SurveyMonkey · 2023</span>
+      <h3 class="case-title">Build with AI: Making survey creation effortless</h3>
+      <p class="case-body">SurveyMonkey was launching an AI-powered survey builder. I designed the content experience from scratch — prompts, confirmations, output framing, and the delicate copy that makes users trust the machine. The result: a flagship AI feature with copy users actually understood.</p>
+      <span class="case-link">Read case study</span>
+    </a>
+
+    <a href="vulink-case-study.html" class="case-card reveal" style="transition-delay:0.1s">
+      <span class="case-tag">Product Launch · In-Situ</span>
+      <h3 class="case-title">VuLink Telemetry: The fastest-selling device in In-Situ history</h3>
+      <p class="case-body">Technical product, demanding audience. My writing helped VuLink become In-Situ's fastest-selling device ever.</p>
+      <span class="case-link">Read case study</span>
+    </a>
+
+    <a href="faqs-case-study.html" class="case-card reveal" style="transition-delay:0.2s">
+      <span class="case-tag">Self-Service · In-Situ</span>
+      <h3 class="case-title">Online FAQs that actually answer questions</h3>
+      <p class="case-body">Launched a self-service help center that cut support burden and improved usability — built on clear, scannable UX writing.</p>
+      <span class="case-link">Read case study</span>
+    </a>
+
+    <a href="job-architecture.html" class="case-card reveal" style="transition-delay:0.1s">
+      <span class="case-tag">Systems · SurveyMonkey</span>
+      <h3 class="case-title">Job Architecture Initiative</h3>
+      <p class="case-body">Led a cross-functional initiative to improve how SurveyMonkey documents and communicates career pathways across the org.</p>
+      <span class="case-link">Read case study</span>
+    </a>
+
+    <a href="ux-writing-guidelines.html" class="case-card reveal" style="transition-delay:0.2s">
+      <span class="case-tag">Content System · In-Situ</span>
+      <h3 class="case-title">UX Writing Guidelines that outlasted my tenure</h3>
+      <p class="case-body">Built a writing style system that continues to inform In-Situ's voice and tone — a durable contribution to how the company communicates.</p>
+      <span class="case-link">Read case study</span>
+    </a>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-left">
+      <p class="section-label reveal">About Nick</p>
+      <h2 class="section-title reveal" style="transition-delay:0.1s">Copy with craft. Systems with intention.</h2>
+      <div class="about-stats">
+        <div class="stat-item reveal" style="transition-delay:0.2s">
+          <div class="stat-num">10<sup>+</sup></div>
+          <div class="stat-label">Years writing for tech</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:0.3s">
+          <div class="stat-num">2</div>
+          <div class="stat-label">AI product launches</div>
+        </div>
+        <div class="stat-item reveal" style="transition-delay:0.4s">
+          <div class="stat-num">#1</div>
+          <div class="stat-label">Fastest-selling device in In-Situ history</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="about-text reveal" style="transition-delay:0.15s">
+        <p>I'm a UX writer and content designer who believes that the right words — in the right place — can make technology feel like it was made for you.</p>
+        <p>I've spent my career writing for software products, from hardware documentation at In-Situ to AI-powered features at SurveyMonkey. I think about content strategically: how it flows, how it scales, how it helps people actually do the thing they came to do.</p>
+        <p>More recently, I've focused on <strong>writing for AI</strong> — a discipline that demands a different kind of precision. When you're designing the language around generative AI features, every word is a signal about what to expect, how to engage, and whether to trust.</p>
+        <p>I also think about <strong>systems</strong>: writing guidelines, style frameworks, job architectures. Good content infrastructure is invisible when it works — and painfully obvious when it doesn't.</p>
+      </div>
+      <div class="skills-list reveal" style="transition-delay:0.3s">
+        <span class="skill-tag">UX Writing</span>
+        <span class="skill-tag">AI Copy</span>
+        <span class="skill-tag">Content Strategy</span>
+        <span class="skill-tag">Technical Writing</span>
+        <span class="skill-tag">Help Center Design</span>
+        <span class="skill-tag">Onboarding</span>
+        <span class="skill-tag">Error States</span>
+        <span class="skill-tag">Voice & Tone</span>
+        <span class="skill-tag">Writing Systems</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Cross-functional Leadership</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="contact-inner">
+    <p class="section-label">Let's work together</p>
+    <h2 class="section-title">Got a product that needs a writer?</h2>
+    <p class="contact-desc">I'm available for freelance projects and full-time opportunities. Whether you're launching an AI feature, building a help center, or just need your UX copy to stop confusing people — let's talk.</p>
+    <a href="/cdn-cgi/l/email-protection#d2bcbbb1b992bcbbb1b9a5a0bba6b7a1b1bda2abfcb1bdbf" class="contact-email"><span class="__cf_email__" data-cfemail="1e70777d755e70777d75696c776a7b6d7d716e67307d7173">[email&#160;protected]</span></a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Nick Lieurance</span>
+  <span>UX Writer & AI Content Designer</span>
+  <a href="https://www.nickwritescopy.com" style="color:inherit; text-decoration:none;">nickwritescopy.com</a>
+</footer>
+
+<script>
+  // Make all reveal elements visible immediately — no scroll required
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+</script>
+</body>
+</html>
